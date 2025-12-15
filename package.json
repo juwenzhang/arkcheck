@@ -1,0 +1,51 @@
+{
+  "name": "arkcheck",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "husky:init": "pnpm exec husky init",
+    "prepare": "husky install",
+    "dev": "pnpm -r --parallel run dev",
+    "dev:cli": "pnpm --filter @arkcheck/cli dev",
+    "dev:server": "pnpm --filter @arkcheck/server dev",
+    "dev:web": "pnpm --filter @arkcheck/web dev",
+    "build": "pnpm --filter '*' build",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "type-check": "pnpm -r run type-check",
+    "test": "pnpm -r run test",
+    "clean": "pnpm -r run clean && rimraf node_modules",
+    "changeset:init": "pnpm exec changeset init",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "pnpm build && pnpm test && changeset publish"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "packageManager": "pnpm@10.25.0",
+  "devDependencies": {
+    "@biomejs/biome": "^2.3.8",
+    "@changesets/cli": "^2.29.8",
+    "@types/node": "25.0.2",
+    "husky": "^9.1.7",
+    "lint-staged": "16.2.7",
+    "markdownlint": "0.40.0",
+    "markdownlint-cli": "0.47.0",
+    "rimraf": "6.1.2",
+    "typescript": "^5.9.3"
+  },
+  "lint-staged": {
+    "*.{js,ts,jsx,tsx}": [
+      "biome check --apply",
+      "biome format --write"
+    ],
+    "*.{json,md}": [
+      "biome format --write"
+    ],
+    "*.md": [
+      "markdownlint --fix"
+    ]
+  }
+}

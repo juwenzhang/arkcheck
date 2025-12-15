@@ -1,0 +1,21 @@
+# ensure consistent line endings across platforms
+* text=auto eol=lf
+
+# these are binary files, not to be diffed
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.min.js binary
+
+# these are text files, to be diffed
+*.js diff=javascript
+*.ts diff=typescript
+*.json diff=json
+
+# package-lock.json is normalized
+package-lock.json binary
+
+# pnpm-lock.yaml is normalized
+pnpm-lock.yaml binary
